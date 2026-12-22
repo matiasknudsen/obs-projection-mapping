@@ -1096,7 +1096,7 @@ static void fill_polygon_xor(const struct vec2 *p, size_t n)
 
 	gs_blend_state_push();
 	gs_enable_blending(true);
-	gs_blend_function(GS_BLEND_INVDSTCOLOR, GS_BLEND_ZERO);
+	gs_blend_function_separate(GS_BLEND_INVDSTCOLOR, GS_BLEND_ZERO, GS_BLEND_ONE, GS_BLEND_ZERO);
 	while (gs_effect_loop(solid, "Solid")) {
 		gs_render_start(true);
 		for (size_t i = 1; i + 1 < n; i++) {
@@ -1133,7 +1133,7 @@ static void composite_polygon(struct pm_source *pm, gs_texrender_t *tr, const st
 	gs_blend_state_push();
 	gs_enable_blending(true);
 	if (subtract)
-		gs_blend_function(GS_BLEND_ZERO, GS_BLEND_INVSRCCOLOR);
+		gs_blend_function_separate(GS_BLEND_ZERO, GS_BLEND_INVSRCCOLOR, GS_BLEND_ZERO, GS_BLEND_ONE);
 	else
 		gs_blend_function(GS_BLEND_ONE, GS_BLEND_ONE);
 	gs_effect_t *def = obs_get_base_effect(OBS_EFFECT_DEFAULT);
